@@ -18,6 +18,9 @@ function fail(message: string): never {
 // trailing newline; anything else inside is a second line.
 function validateEntry(entry: string): string {
   const text = entry.replace(/\n$/, "");
+  if (text.trim().length === 0) {
+    fail("must not be only white space");
+  }
   if (text.length > MAX_CHARS) {
     fail(`must be at most ${MAX_CHARS} characters, got ${text.length}`);
   }
